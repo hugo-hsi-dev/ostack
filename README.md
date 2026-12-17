@@ -28,7 +28,7 @@ Three kinds of content, each with one job:
 - **Principles** (`principles/<name>/PRINCIPLE.md`) each hold one decision: a trigger line, the rule, and the failure it prevents. A principle never prescribes a procedure or names a skill.
 - **Playbooks** (`playbooks/<name>/PLAYBOOK.md`) are ordered procedures not tied to one task type. They may cite a principle for a judgment inside a step, but never call another playbook or a skill.
 
-Optional supporting files live in a `references/` folder next to the document that owns them. Skills link shared files through `${CLAUDE_PLUGIN_ROOT}`; principles and playbooks link each other with relative paths. Keep the plugin together: one skill folder alone is missing its dependencies.
+Optional supporting files live in a `references/` folder next to the document that owns them. Skills link shared files through `${CLAUDE_PLUGIN_ROOT}`, in angle brackets so paths with spaces parse; principles and playbooks link each other with relative paths. Keep the plugin together: one skill folder alone is missing its dependencies.
 
 To add a skill, list only the defaults it changes, then add the principle table. If a line would restate a decision, it belongs in a principle; if two skills would share a procedure, it belongs in a playbook.
 
@@ -43,8 +43,9 @@ Model-invoked:
 | [investigate](skills/investigate/SKILL.md) | Explain how code works, why it was built that way, or what happened at runtime, without changing it. |
 | [maintenance](skills/maintenance/SKILL.md) | Update dependencies, change configuration, build or CI tooling, clean up the repository, or add a lint or check that stops a recurring mistake. |
 | [performance](skills/performance/SKILL.md) | Measure, diagnose, and improve speed, latency, throughput, memory, or other resource use, and check benchmark claims. |
-| [technical-writing](skills/technical-writing/SKILL.md) | Write, restructure, or edit READMEs, guides, API references, design docs, changelogs, commit messages, and PR descriptions. |
+| [technical-writing](skills/technical-writing/SKILL.md) | Write, restructure, or edit technical documentation such as READMEs, guides, runbooks, API references, design docs, and changelogs. |
 | [verify](skills/verify/SKILL.md) | Prove that a feature or fix works by driving the real app through its user journeys, capturing evidence, and comparing UI or output against a reference. |
+| [yolo](skills/yolo/SKILL.md) | Take your own verified work from draft PR to merged, using Claude's automatic PR and auto-fix features when present and doing the same by hand otherwise. |
 
 Run only when called by name (`disable-model-invocation: true`). The generated `verify-<app>` skills, feature maps, and formal verification skills keep the stock pstack shapes, so colleagues on pstack can use and maintain the same artifacts.
 

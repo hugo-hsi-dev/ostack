@@ -1,18 +1,17 @@
 ---
 name: technical-writing
-description: "Write, restructure, or edit technical documentation such as READMEs, guides, API references, design docs, changelogs, commit messages, and PR descriptions. Use when the output is prose for readers rather than code."
+description: "Load before writing or restructuring a README, guide, runbook, API reference, design doc, or changelog for human readers."
 ---
 
 # Technical writing
 
-Write so a tired engineer understands on the first read. If the user has a personal writing-style skill, it wins where the two disagree.
+Write so a tired engineer understands on the first read. If the user has a personal writing-style skill, it wins where the two disagree. Return the document or edit with `Method: ostack:technical-writing`, and explain changes only when asked or when an open ambiguity affects the result.
 
 ## Ground it
 
 - Check every command, path, flag, example, link, and count against the source, and run examples where you can. Name what you could not check.
 - Use the real symbol, file, or command name, not a description of it. Call each thing by one name throughout.
 - One document, one mode: a tutorial (learn by doing), a how-to (steps to a goal), a reference (dry facts for lookup), or an explanation (why, with tradeoffs). Split and link instead of mixing.
-- A PR description is a briefing a reviewer reads in under a minute: the problem, the resulting behavior, and what a reviewer needs to judge it. Link logs and long tables instead of pasting them.
 
 ## Cut the tells
 
@@ -40,4 +39,4 @@ Read a principle only when its situation comes up.
 
 | Situation | Read |
 | --- | --- |
-| Executable examples or claims about artifacts need evidence | [Prove it works](${CLAUDE_PLUGIN_ROOT}/principles/prove-it-works/PRINCIPLE.md) |
+| Executable examples or claims about artifacts need evidence | [Prove it works](<${CLAUDE_PLUGIN_ROOT}/principles/prove-it-works/PRINCIPLE.md>) |
