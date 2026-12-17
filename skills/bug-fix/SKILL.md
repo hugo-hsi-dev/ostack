@@ -5,33 +5,31 @@ description: "Load before fixing a bug, crash, error, failing or flaky test, bro
 
 # Bug fix
 
-## Workflow
+Reproduce, find the cause, fix, verify, as you normally would. This skill changes these defaults:
 
-1. **Reproduce.** Establish expected and actual behavior at the affected interface. Keep a concrete reproduction to repeat after the fix.
+- **See the regression check fail first.** Run it on the unfixed code with [negative control](<${CLAUDE_PLUGIN_ROOT}/playbooks/negative-control/PLAYBOOK.md>). A test written alongside the fix and never seen red proves nothing. When a test is impractical, keep the reproduction as the before-and-after check.
+- **Check for an earlier fix.** Look through commits and PRs for a previous fix of the same symptom before forming your own theory.
+- **Fix where the fault starts.** A guard, retry, clamp, or caught error at the place the symptom showed is not a fix unless the state there is legitimate.
+- **Ship only what the evidence supports.** Revert edits made for hypotheses you rejected, and drop belt-and-suspenders changes that "might help".
+- **Fix the pattern.** Search for the same fault elsewhere before calling it done.
+- **When you commit, order it as proof.** The failing test lands before the fix. This is about order, not a reason to commit unasked.
+- **Re-drive the real path.** If the repo has a verify-* skill (in `.claude/skills/` or `.agents/skills/`), drive the affected journeys with [live run](<${CLAUDE_PLUGIN_ROOT}/playbooks/live-run/PLAYBOOK.md>) before opening the PR.
 
-2. **Investigate.** Check commits and PRs for an earlier fix of the same symptom, then use runtime observations where they resolve uncertainty.
+Report in plain words first: the cause, the fix, and the before-and-after evidence. Keep what you demonstrated apart from what you suspect. End with `Live run: done | skipped (reason)` and `Method: ostack:bug-fix`.
 
-3. **Prepare a regression check.** Before editing product code, add a focused test when requested or practical with the existing harness. Prove it fails on the unfixed code with [negative control](<${CLAUDE_PLUGIN_ROOT}/playbooks/negative-control/PLAYBOOK.md>). When a new test is impractical, retain the reproduction as the before-and-after check.
+## Principles
 
-4. **Implement.** Apply the correction. Remove your rejected experimental changes and check affected paths for other instances of the same fault.
-
-5. **Verify.** Rerun the original reproduction and the regression test. If the repo has a verify-* skill (in `.claude/skills/` or `.agents/skills/`), drive the affected journeys with [live run](<${CLAUDE_PLUGIN_ROOT}/playbooks/live-run/PLAYBOOK.md>) before opening the PR.
-
-## Select principles
-
-Read only the documents whose conditions apply. Resolve their relative links from the document's directory.
+Read a principle only when its situation comes up.
 
 | Situation | Read |
 | --- | --- |
-| The symptom's origin or correct intervention point is unclear | [Fix root causes](<${CLAUDE_PLUGIN_ROOT}/principles/fix-root-causes/PRINCIPLE.md>) |
-| Repeated unsuccessful attempts depend on the same assumption | [Attack the premise](<${CLAUDE_PLUGIN_ROOT}/principles/attack-the-premise/PRINCIPLE.md>) |
-| Regression-test coverage or assertions are unclear | [Test behavior](<${CLAUDE_PLUGIN_ROOT}/principles/test-behavior-not-implementation/PRINCIPLE.md>) |
-| Retries, restarts, or partial execution affect the bug | [Make operations idempotent](<${CLAUDE_PLUGIN_ROOT}/principles/make-operations-idempotent/PRINCIPLE.md>) |
-| Multiple actors can write the affected state | [Separate shared state](<${CLAUDE_PLUGIN_ROOT}/principles/separate-before-serializing-shared-state/PRINCIPLE.md>) |
-| The fault involves state variants or representation choices | [Model the domain](<${CLAUDE_PLUGIN_ROOT}/principles/model-the-domain/PRINCIPLE.md>) |
-| Caller expectations or responsibility boundaries are unclear | [Design from caller usage](<${CLAUDE_PLUGIN_ROOT}/principles/design-from-usage/PRINCIPLE.md>) |
-| The reported bug introduces a changed requirement | [Redesign from first principles](<${CLAUDE_PLUGIN_ROOT}/principles/redesign-from-first-principles/PRINCIPLE.md>) |
-| The user requests structural prevention of a recurring mistake | [Encode lessons in structure](<${CLAUDE_PLUGIN_ROOT}/principles/encode-lessons-in-structure/PRINCIPLE.md>) |
-| Only indirect evidence (logs, self-reports, proxies) supports the result | [Prove it works](<${CLAUDE_PLUGIN_ROOT}/principles/prove-it-works/PRINCIPLE.md>) |
-
-Report in plain words first: the cause, the fix, and before-and-after evidence. Mark suspected causes and unverified fixes as such. End with `Live run: done | skipped (reason)` and `Method: ostack:bug-fix`.
+| The symptom's origin or the right place to intervene is unclear | [Fix root causes](<${CLAUDE_PLUGIN_ROOT}/principles/fix-root-causes/PRINCIPLE.md>) |
+| Two fixes on the same assumption have failed | [Attack the premise](<${CLAUDE_PLUGIN_ROOT}/principles/attack-the-premise/PRINCIPLE.md>) |
+| The regression test's assertions need choosing | [Test behavior](<${CLAUDE_PLUGIN_ROOT}/principles/test-behavior-not-implementation/PRINCIPLE.md>) |
+| Retries, restarts, or partial runs are involved | [Make operations idempotent](<${CLAUDE_PLUGIN_ROOT}/principles/make-operations-idempotent/PRINCIPLE.md>) |
+| Several actors write the affected state | [Separate shared state](<${CLAUDE_PLUGIN_ROOT}/principles/separate-before-serializing-shared-state/PRINCIPLE.md>) |
+| The fault comes from state variants or the data's shape | [Model the domain](<${CLAUDE_PLUGIN_ROOT}/principles/model-the-domain/PRINCIPLE.md>) |
+| The fix changes behavior other code or deployments consume | [Preserve contracts](<${CLAUDE_PLUGIN_ROOT}/principles/preserve-contracts/PRINCIPLE.md>) |
+| The report is really a changed requirement | [Redesign from first principles](<${CLAUDE_PLUGIN_ROOT}/principles/redesign-from-first-principles/PRINCIPLE.md>) |
+| The user wants the mistake prevented from recurring | [Encode lessons in structure](<${CLAUDE_PLUGIN_ROOT}/principles/encode-lessons-in-structure/PRINCIPLE.md>) |
+| Only indirect evidence (logs, self-reports, proxies) supports the fix | [Prove it works](<${CLAUDE_PLUGIN_ROOT}/principles/prove-it-works/PRINCIPLE.md>) |

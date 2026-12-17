@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 1. **Locate the target.**
 
-    Find the verification skill to maintain: the project-local skill whose body has launch/drive sections and a feature map (usually `.claude/skills/verify-*/` or `.agents/skills/verify-*/`). Several candidates → ask which one; none → stop and point at `/ostack:create-verification-skill` instead of inventing a target.
+    Find the verification skill to maintain: the project-local skill whose body has launch/drive sections and a feature map (usually `.claude/skills/verify-*/` or `.agents/skills/verify-*/`). With several candidates, ask which one; with none, stop and point at `/ostack:create-verification-skill` instead of inventing a target.
 
     Only edit the verification skill's own directory (its SKILL.md, features/, and any harness scripts it owns). Never edit product code during a run: a behavior the map describes that the app no longer does is either doc drift (fix the map) or a product regression (report it, don't paper over it in docs).
 
@@ -26,7 +26,7 @@ disable-model-invocation: true
 
 4. **Reconcile.**
 
-    Confirm every feature file has a returned summary. Merge overlapping recipes into as few app states as practical. Spot-check cited drift; don't re-prove clean claims. Sweep recent churn for user-facing surfaces missing from the map — require a concrete source path before calling one missing.
+    Confirm every feature file has a returned summary. Merge overlapping recipes into as few app states as practical. Spot-check cited drift; don't re-prove clean claims. Sweep recent churn for user-facing surfaces missing from the map, and require a concrete source path before calling one missing.
 
 5. **Live pass.**
 
@@ -42,15 +42,15 @@ disable-model-invocation: true
 
     Pick one, and say which:
 
-    - **clean** — every feature got source and live coverage; nothing worth shipping.
-    - **changed** — proven doc, harness, or map corrections, kept as one change separate from product fixes.
-    - **blocked** — coverage could not finish or a proven fix could not ship safely. Say exactly what blocked it.
+    - **clean**: every feature got source and live coverage; nothing worth shipping.
+    - **changed**: proven doc, harness, or map corrections, kept as one change separate from product fixes.
+    - **blocked**: coverage could not finish or a proven fix could not ship safely. Say exactly what blocked it.
 
     Keep concise run notes (features covered, unreachable prerequisites, confirmed drift, outcome) in the session scratchpad.
 
-## Select principles
+## Principles
 
-Read only the documents whose conditions apply. Resolve their relative links from the document's directory.
+Read a principle only when its situation comes up.
 
 | Situation | Read |
 | --- | --- |

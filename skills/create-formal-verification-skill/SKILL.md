@@ -32,7 +32,7 @@ disable-model-invocation: true
 
     Write a project-local skill with frontmatter that names the area and says when to use it. Without frontmatter, the skill never registers. From the skill alone, the next agent must be able to tell whether a change touches the verified code, run the check, tell a real bug from a modeling error, and update the verification when a change is intended. Put the coverage record and the sync commit in the skill, and tell the next agent to move the sync commit forward only after it confirms that the verification describes the code at the new commit. Use this repo's real commands, paths, and nouns, and leave no placeholders.
 
-    If the check is a TLA+ model, read the bundled [statechart guide](references/statechart/STATECHART.md) for checking it and interpreting shortest counterexample paths and state diagrams. Prefer the project's existing checker and reporting commands. If the generated verification needs this toolkit to rerun, include one project-owned copy of the necessary runtime scripts and operating documentation with that generated artifact, record its source revision and prerequisites, and prove its project-relative command. Do not make a generated skill depend on an installed ostack path or cache directory. Existing generated artifacts retain their names, locations, and verification meaning; report an unavailable tool rather than silently migrating them.
+    If the check is a TLA+ model or a Lean 4 proof, read the bundled [statechart guide](references/statechart/STATECHART.md) for running it and reading its counterexample paths, proof gaps, and charts. Prefer the project's existing checker and reporting commands. If the generated verification needs this toolkit to rerun, include one project-owned copy of the necessary runtime scripts and operating documentation with that generated artifact, record its source revision and prerequisites, and prove its project-relative command. Do not make a generated skill depend on an installed ostack path or cache directory. Existing generated artifacts retain their names, locations, and verification meaning; report an unavailable tool rather than silently migrating them.
 
 5. **Prove the generated workflow.**
 
@@ -42,9 +42,9 @@ disable-model-invocation: true
 
     Tell the user what you verified, which tool you used and why, the bounds, what the check found in plain words, how to run it, and what it does not cover. Suggest a second target only if you found a close one. Point the user at `/ostack:maintain-formal-verification-skill` for bringing the verification back in line after changes that did not recheck it.
 
-## Select principles
+## Principles
 
-Read only the documents whose conditions apply. Resolve their relative links from the document's directory.
+Read a principle only when its situation comes up.
 
 | Situation | Read |
 | --- | --- |

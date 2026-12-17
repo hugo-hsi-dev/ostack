@@ -5,25 +5,23 @@ description: "Load before calling a change done or opening its PR when the repo 
 
 # Verify
 
-## Workflow
+This skill changes these defaults:
 
-1. **Define coverage.** Identify the acceptance conditions and the project's existing verification skill (`.claude/skills/verify-*` or `.agents/skills/verify-*`), run instructions, and harness. If there is a feature map, select affected journeys or the full map according to the requested scope and inspect their source, prerequisites, and expected results.
+- **Use the project's harness.** Look for a verify skill (`.claude/skills/verify-*` or `.agents/skills/verify-*`), feature map, or run instructions first. If none exists, say so and point at `/ostack:create-verification-skill`; do not generate one unasked.
+- **Drive the real user path** with [live run](<${CLAUDE_PLUGIN_ROOT}/playbooks/live-run/PLAYBOOK.md>), not internal setters, test-only endpoints, or unit tests standing in for the journey.
+- **Cover what the map lists.** When a feature map exists, drive every affected journey, not the most convenient entry point.
+- **Match references exactly** with [compare artifacts](<${CLAUDE_PLUGIN_ROOT}/playbooks/compare-artifacts/PLAYBOOK.md>), and check numbers with [measure](<${CLAUDE_PLUGIN_ROOT}/playbooks/measure/PLAYBOOK.md>).
+- **Keep evidence** at a named location, and classify each failure as doc drift, harness gap, product defect, or blocked with its prerequisite. Fix verification docs or helpers in scope; report product defects unless fixing them was asked.
 
-2. **Check the harness exists.** When it is missing, report the prerequisite and point to the appropriate user-invoked creation skill instead of launching a generator automatically.
+Report each journey as verified, failed, or blocked, in plain words, with evidence locations and the gaps you could not check. End with `Method: ostack:verify`.
 
-3. **Exercise the conditions.** Run the selected journeys with [live run](<${CLAUDE_PLUGIN_ROOT}/playbooks/live-run/PLAYBOOK.md>). Use [compare artifacts](<${CLAUDE_PLUGIN_ROOT}/playbooks/compare-artifacts/PLAYBOOK.md>) for reference matching or UI parity, [measure](<${CLAUDE_PLUGIN_ROOT}/playbooks/measure/PLAYBOOK.md>) for quantitative checks, and the project's existing instructions for an already established formal check.
+## Principles
 
-4. **Reconcile failures.** Correct verification docs or owned helpers only within scope; report product defects unless fixing them was requested.
-
-## Select principles
-
-Read only the documents whose conditions apply. Resolve their relative links from the document's directory.
+Read a principle only when its situation comes up.
 
 | Situation | Read |
 | --- | --- |
 | Coverage or assertions are uncertain | [Test behavior](<${CLAUDE_PLUGIN_ROOT}/principles/test-behavior-not-implementation/PRINCIPLE.md>) |
-| Quantitative results need interpretation | [Explain the number](<${CLAUDE_PLUGIN_ROOT}/principles/explain-the-number/PRINCIPLE.md>) |
-| Only indirect evidence (logs, self-reports, proxies) supports the result | [Prove it works](<${CLAUDE_PLUGIN_ROOT}/principles/prove-it-works/PRINCIPLE.md>) |
-| Existing verification artifacts are shared with other workflows | [Preserve contracts](<${CLAUDE_PLUGIN_ROOT}/principles/preserve-contracts/PRINCIPLE.md>) |
-
-Report each journey as verified, failed, or blocked in plain words, with evidence locations, corrections, and what could not be checked. End with `Method: ostack:verify`.
+| A quantitative result needs interpreting | [Explain the number](<${CLAUDE_PLUGIN_ROOT}/principles/explain-the-number/PRINCIPLE.md>) |
+| Only indirect evidence supports the result | [Prove it works](<${CLAUDE_PLUGIN_ROOT}/principles/prove-it-works/PRINCIPLE.md>) |
+| A correction would change verification artifacts other workflows use | [Preserve contracts](<${CLAUDE_PLUGIN_ROOT}/principles/preserve-contracts/PRINCIPLE.md>) |

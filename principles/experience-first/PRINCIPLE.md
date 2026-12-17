@@ -2,10 +2,10 @@
 
 Apply when product, UX, or feature-scope tradeoffs come up.
 
-When implementation convenience conflicts with user delight, choose delight.
+When implementation convenience conflicts with the user's experience, choose the experience.
 
-- Every feature, control, and option must be justified
-- Ship less, ship better (polished experience with three features beats rough one with ten)
-- Tighten the core loop (every feature should serve the central workflow or get out of the way)
+- Justify every feature, control, and option. Three polished features beat ten rough ones.
+- Every feature serves the core loop or gets out of its way.
+- Get the details right: transitions, alignment, feedback, error and empty states.
 
-The user is whoever consumes the work. For a UI that is the end user. For a library or an internal API it is the colleague who imports it. The engineer who maintains the code next is a user too. Weigh their experience the same way, and explain impact from their perspective.
+The user is whoever consumes the work: the end user of a UI, the colleague who imports a library, the engineer who maintains the code next. Explain impact from their side.
