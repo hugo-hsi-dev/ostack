@@ -2,14 +2,8 @@
 
 Apply during planned rewrites and migrations with explicit phase boundaries.
 
-Optimize for the intended, verifiable end state rather than preserving smooth intermediate states.
+Optimize for the verifiable end state, not smooth intermediate states. Keeping every step fully stable breeds temporary compatibility code that becomes permanent.
 
-**Why:** Keeping every intermediate step fully stable often creates temporary compatibility code that becomes long-lived debt. Converge on the target architecture and prove correctness at explicit verification boundaries.
-
-**Core rule:**
-- Prioritize end-state integrity over transitional stability
-- Intermediate breakage is acceptable when it is planned, scoped, and reversible
-
-**Guardrails:**
-- Declare where temporary breakage is acceptable
-- Require full static and runtime verification at plan completion
+- Intermediate breakage is acceptable when it is planned, scoped, and reversible. Declare where it is allowed.
+- Keep fast checks running on the areas you are actively touching.
+- Require full static and runtime verification at the end of the plan.

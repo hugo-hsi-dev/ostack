@@ -1,12 +1,11 @@
-# Design from caller usage
+# Design from Caller Usage
 
 Apply when choosing or reviewing representations, ownership, or interfaces whose caller usage is not yet clear.
 
-Judge a design by how directly realistic callers can express their intent and how much implementation knowledge they must carry. A small usage sketch grounded in actual callers is stronger evidence than an architecture that only looks orderly internally.
+Judge a design by how directly real callers express their intent and how much implementation knowledge they must carry, not by how orderly the internals look.
 
-- Ground the shape in affected callers, existing types, tests, and observed constraints. Keep assumptions distinguishable from evidence.
-- Sketch types and signatures together with caller usage before filling in internal machinery. Keep small sketches in the conversation; a separate design artifact earns its place when it helps implementation or review.
-- Prefer boundaries that hide consequential decisions. Repeated caller coordination, leaked representations, split ownership, and hand-synchronized lists are evidence that responsibility may sit in the wrong place. The [boundary symptoms](references/design-red-flags.md) give concrete examples.
-- Compare alternatives when an unresolved assumption could change the choice. Inspection or a written comparison may settle it; an untested assumption remains an assumption.
+- Sketch the signatures together with two or three real call sites before writing internals. Ground them in actual callers, types, and tests, and keep assumptions marked as assumptions.
+- Repeated caller coordination, leaked representations, split ownership, and hand-synchronized lists mean responsibility sits in the wrong place. The [boundary symptoms](references/design-red-flags.md) give concrete cases.
+- Compare alternatives only when an unresolved assumption could change the choice.
 
-A useful design explains its consequential tradeoff and how the chosen shape can be checked.
+State the consequential tradeoff and how the chosen shape can be checked.

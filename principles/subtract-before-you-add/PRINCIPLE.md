@@ -2,13 +2,10 @@
 
 Apply when sequencing an addition, refactor, or rewrite, judging diff size, or tempted to add an abstraction, layer, or threaded flag.
 
-When evolving a system, remove complexity first, then build. Default to subtraction.
+Remove complexity first, then build. Leave the design simpler and more capable behind the same or a smaller surface than you found it.
 
-Leave the design slightly simpler and more capable behind the same or smaller surface than you found it.
-
-- Sequence removal before construction
-- Cut before you polish (get to the minimum before investing in quality)
-- No speculative validators, parsers, or guards beyond what the spec demands
-- When a reference has no novel content, delete it rather than leaving a stub
-- Make the smallest change that solves the problem; fewer lines beat elegant boilerplate
-- Consolidate a repeated choice behind one source of truth and pass the result down
+- Delete dead code, one-caller wrappers, and redundant checks in the area before adding structure.
+- Make the smallest change that solves the problem. Fewer lines beat elegant boilerplate.
+- No speculative validators, parsers, options, or guards beyond what the requirement demands.
+- Put a repeated choice behind one source of truth and pass the result down.
+- A reference with no novel content gets deleted, not left as a stub.

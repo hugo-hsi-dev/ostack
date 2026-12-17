@@ -1,11 +1,9 @@
 # Encode Lessons in Structure
 
-Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text.
+Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction.
 
-If the lesson needs judgment and cannot be encoded, make the instruction more prominent and add an example of the failure mode.
+Encode the rule as a type, lint, runtime check, or test instead of more text. An enforced constraint still holds when the next agent has not read the instruction. Pick the enforcement closest to the mistake: remove the opportunity, then types, then an existing lint or runtime check, then a behavior test. Prefer existing mechanisms over new infrastructure.
 
-**Corollary:** If the fix is structural, only use the structural fix. The instruction is the symptom.
+If the fix is structural, ship only the structural fix and delete the prose it replaces. If the lesson needs judgment and cannot be encoded, make the instruction prominent and show the failure it prevents.
 
-An enforced constraint still applies when the next agent has not read the instruction. Choose the enforcement closest to the source of the mistake: remove the opportunity, encode the invariant in types, use an existing lint or runtime check, then use an observable-behavior test. Keep documentation for judgments that cannot be enforced, and prefer existing mechanisms over new infrastructure.
-
-Check the guard with [negative control](../../playbooks/negative-control/PLAYBOOK.md), including valid use. A guard that catches the failure by rejecting valid behavior has not encoded the intended rule.
+Check the guard with [negative control](../../playbooks/negative-control/PLAYBOOK.md), including valid use. A guard that rejects valid behavior has not encoded the rule.
