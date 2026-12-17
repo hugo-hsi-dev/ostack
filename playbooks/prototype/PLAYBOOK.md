@@ -1,6 +1,6 @@
-# Prototype playbook
+# Prototype
 
-State the decision and the observation that would change it. If inspection can settle the question, use that evidence first.
+Use when a design or runtime decision depends on something only an experiment can show. Inputs are the decision and the observation that would change it. If reading the code or docs can settle it, do that instead.
 
 Build the smallest experiment that tests the uncertainty. Keep it separate from production changes. Use the real runtime or dependency when its behavior is the question; a stand-in must preserve the relevant constraints.
 

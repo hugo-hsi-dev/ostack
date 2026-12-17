@@ -6,5 +6,5 @@ Build the tool that does or proves the work (a codemod, script, generator, or re
 
 - Do the first unit by hand, then build the tool and prove it by rerunning it on that unit. Make it safe to rerun.
 - A deterministic tool beats fan-out. When you do fan out to subagents, write the recipe, the verification contract, and the do-not-touch fences in one file the delegates read and cannot edit.
-- Applying this produces a file. No script, codemod, generator, or delegate brief in the diff means you didn't apply it. Commit it when the work outlives the session.
+- Applying this produces a file. No script, codemod, generator, or delegate brief in the diff means you didn't apply it. Keep it in the repo when the work outlives the session.
 - Build the smallest script that does or proves the job, never a framework.

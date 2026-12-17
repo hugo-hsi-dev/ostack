@@ -5,24 +5,19 @@ description: "Explain how code works, why it was built that way, or what happene
 
 # Investigate
 
-## Workflow
+Answer the question as you normally would. This skill changes these defaults:
 
-1. **Define the question.** Identify the mechanism, historical decision, or runtime event to explain. Keep product code unchanged unless implementation was also requested.
+- **Read-only.** Leave product code unchanged unless a change was also requested.
+- **Use the record for "why" questions.** Read the commits, PRs, and linked issues that introduced the code before inferring intent from its shape.
+- **Use the artifact for runtime questions.** Read the supplied trace, profile, or log before capturing a new one.
+- **Label each claim** as observed (with its file, line, or artifact), taken from history, or inferred. Stop when the question is answered or the next observation needs something you do not have, and say what.
 
-2. **Collect the relevant evidence.** For historical questions, inspect nearby comments, tests, and commits; consult linked external records only where they can resolve an unanswered question. For runtime questions, inspect supplied traces, profiles, or logs before collecting another capture.
+## Principles
 
-3. **Resolve uncertainty.** Identify the observation that distinguishes the remaining explanations.
-
-4. **Finish the investigation.** Stop when the question is answered or the next observation requires an unavailable prerequisite. Separate observed behavior, historical evidence, and unresolved explanations.
-
-## Select principles
-
-Read only the documents whose conditions apply. Resolve their relative links from the document's directory.
+Read a principle only when its situation comes up.
 
 | Situation | Read |
 | --- | --- |
-| Ownership or state representation is central to the explanation | [Model the domain](${CLAUDE_PLUGIN_ROOT}/principles/model-the-domain/PRINCIPLE.md) |
-| Repeated unsuccessful explanations depend on the same assumption | [Attack the premise](${CLAUDE_PLUGIN_ROOT}/principles/attack-the-premise/PRINCIPLE.md) |
+| Ownership or state representation is central to the answer | [Model the domain](${CLAUDE_PLUGIN_ROOT}/principles/model-the-domain/PRINCIPLE.md) |
+| Two explanations on the same assumption have failed | [Attack the premise](${CLAUDE_PLUGIN_ROOT}/principles/attack-the-premise/PRINCIPLE.md) |
 | It is unclear whether an observation supports the conclusion | [Prove it works](${CLAUDE_PLUGIN_ROOT}/principles/prove-it-works/PRINCIPLE.md) |
-
-Give the answer, supporting source or artifact locations, consequential limits, and unresolved questions.

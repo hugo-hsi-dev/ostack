@@ -58,9 +58,9 @@ disable-model-invocation: true
 
     Put the verification updates in a change of their own, separate from any product fix.
 
-## Select principles
+## Principles
 
-Read only the documents whose conditions apply. Resolve their relative links from the document's directory.
+Read a principle only when its situation comes up.
 
 | Situation | Read |
 | --- | --- |
